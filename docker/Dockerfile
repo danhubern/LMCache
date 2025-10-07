@@ -129,8 +129,11 @@ RUN --mount=type=cache,target=/root/.cache/ccache,id=ccache \
     python3 setup.py bdist_wheel --dist-dir=dist_lmcache && \
     uv pip install ./dist_lmcache/*.whl --verbose
 
+# Add vllm to path
+ENV PATH="/opt/venv/bin:$PATH"
+
 WORKDIR /workspace
-ENTRYPOINT ["/opt/venv/bin/vllm", "serve"]
+ENTRYPOINT ["vllm", "serve"]
 
 #################### vLLM IMAGE & LMCache (Release) #######################
 # Integrate vLLM and LMCache stable releases, and expose vLLM OpenAI API
@@ -145,4 +148,4 @@ RUN . /opt/venv/bin/activate && \
     uv pip install lmcache --verbose
 
 WORKDIR /workspace
-ENTRYPOINT ["/opt/venv/bin/vllm", "serve"]
+ENTRYPOINT ["vllm", "serve"]
